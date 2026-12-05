@@ -286,6 +286,7 @@ tr.highlight {
 }
 
 #bottombar {
+    margin-top: 30px;
     height: 70px;
     width: 100%;
 
