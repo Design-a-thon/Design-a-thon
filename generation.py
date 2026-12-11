@@ -20,8 +20,8 @@ def write_data(filename, data):
 usernames = load_data("data/signups.txt")
 
 # Sweet Shop
-#desserts = load_data("data/prompt-generation/winter desserts.txt")
-desserts = load_data("data/prompt-generation/summer desserts.txt")
+desserts = load_data("data/prompt-generation/winter desserts.txt")
+#desserts = load_data("data/prompt-generation/summer desserts.txt")
 
 # Sounds of Creativity
 songs = load_data("data/prompt-generation/songs.txt")
