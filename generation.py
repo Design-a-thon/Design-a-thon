@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import random
 import json
+import os
 from PIL import Image, ImageDraw, ImageFont
 
 def load_data(filename):
@@ -199,3 +200,27 @@ elif (len(usernames)%3) == 2:
 #image_drawer.text((180, 120), username, font = mf, fill= BLACK)
 
 #print(count)
+
+
+# Sweet Shop prompt images (5 user prompts per image)
+
+SWEET_FOLDER = "data/prompts/sweet-shop-prompts"
+SWEET_PER_IMAGE = 5
+SWEET_LEFT = 50
+SWEET_MAX_WIDTH = IMAGE_SIZE[0] - 2 * SWEET_LEFT
+SWEET_TOP = 70
+SWEET_SPACING = 122
+
+os.makedirs(SWEET_FOLDER, exist_ok=True)
+
+for i in range(0, len(sweetshop), SWEET_PER_IMAGE):
+    new_image = Image.new(mode = 'RGBA', size = IMAGE_SIZE, color = BG_COLOR)
+    image_drawer = ImageDraw.Draw(new_image)
+
+    for row, prompt in enumerate(sweetshop[i:i + SWEET_PER_IMAGE]):
+        # Prompts too wide for one line put the dessert on a second line
+        if mf.getlength(prompt) > SWEET_MAX_WIDTH:
+            prompt = prompt.replace(" - ", " -\n", 1)
+        image_drawer.text((SWEET_LEFT, SWEET_TOP + row * SWEET_SPACING), prompt, font = mf, fill = BLACK, spacing = 10)
+
+    new_image.save(f"{SWEET_FOLDER}/{i // SWEET_PER_IMAGE + 1}.png")
