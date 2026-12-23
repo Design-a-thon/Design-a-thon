@@ -202,25 +202,44 @@ elif (len(usernames)%3) == 2:
 #print(count)
 
 
-# Sweet Shop prompt images (5 user prompts per image)
+# Text prompt images (5 user prompts per image)
 
-SWEET_FOLDER = "data/prompts/sweet-shop-prompts"
-SWEET_PER_IMAGE = 5
-SWEET_LEFT = 50
-SWEET_MAX_WIDTH = IMAGE_SIZE[0] - 2 * SWEET_LEFT
-SWEET_TOP = 70
-SWEET_SPACING = 122
+FONT_PATH = "assets/fonts/ARIAL.TTF"
+FONT_SIZE = 40
+PROMPTS_PER_IMAGE = 5
+TEXT_LEFT = 50
+TEXT_MAX_WIDTH = IMAGE_SIZE[0] - 2 * TEXT_LEFT
+TEXT_TOP = 70
+TEXT_SPACING = 122
 
-os.makedirs(SWEET_FOLDER, exist_ok=True)
+def fit_prompt(prompt):
+    font_size = FONT_SIZE
+    font = ImageFont.truetype(FONT_PATH, font_size)
 
-for i in range(0, len(sweetshop), SWEET_PER_IMAGE):
-    new_image = Image.new(mode = 'RGBA', size = IMAGE_SIZE, color = BG_COLOR)
-    image_drawer = ImageDraw.Draw(new_image)
+    # Prompts too wide for one line go on two lines, split after the username
+    if font.getlength(prompt) > TEXT_MAX_WIDTH:
+        prompt = prompt.replace(" - ", " -\n", 1)
 
-    for row, prompt in enumerate(sweetshop[i:i + SWEET_PER_IMAGE]):
-        # Prompts too wide for one line put the dessert on a second line
-        if mf.getlength(prompt) > SWEET_MAX_WIDTH:
-            prompt = prompt.replace(" - ", " -\n", 1)
-        image_drawer.text((SWEET_LEFT, SWEET_TOP + row * SWEET_SPACING), prompt, font = mf, fill = BLACK, spacing = 10)
+    # Shrink the text if a line is still too wide
+    while max(font.getlength(line) for line in prompt.split("\n")) > TEXT_MAX_WIDTH:
+        font_size -= 1
+        font = ImageFont.truetype(FONT_PATH, font_size)
 
-    new_image.save(f"{SWEET_FOLDER}/{i // SWEET_PER_IMAGE + 1}.png")
+    return prompt, font
+
+def create_prompt_images(prompts, folder):
+    os.makedirs(folder, exist_ok=True)
+
+    for i in range(0, len(prompts), PROMPTS_PER_IMAGE):
+        new_image = Image.new(mode = 'RGBA', size = IMAGE_SIZE, color = BG_COLOR)
+        image_drawer = ImageDraw.Draw(new_image)
+
+        for row, prompt in enumerate(prompts[i:i + PROMPTS_PER_IMAGE]):
+            text, font = fit_prompt(prompt)
+            image_drawer.text((TEXT_LEFT, TEXT_TOP + row * TEXT_SPACING), text, font = font, fill = BLACK, spacing = 10)
+
+        new_image.save(f"{folder}/{i // PROMPTS_PER_IMAGE + 1}.png")
+
+create_prompt_images(sweetshop, "data/prompts/sweet-shop-prompts")
+create_prompt_images(sounds, "data/prompts/sounds-of-creativity-prompts")
+create_prompt_images(aa, "data/prompts/aesthetic-accessory-prompts")
