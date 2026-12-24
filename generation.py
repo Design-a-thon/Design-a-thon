@@ -3,7 +3,7 @@ import numpy as np
 import random
 import json
 import os
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 def load_data(filename):
     with open(filename) as f:
@@ -44,6 +44,7 @@ sweetshop = []
 sounds = []
 beasts = []
 aa = []
+user_accessories = []
 
 for user in usernames:
     d = random.choice(desserts)
@@ -59,6 +60,7 @@ for user in usernames:
     aes = random.choice(aesthetics)
     acc = random.choice(accessories)
     aa.append(f'@{user} - "{aes}" + "{acc}"')
+    user_accessories.append(acc)
 
 write_data('data/prompts/sweetshop.txt', sweetshop)
 write_data('data/prompts/sounds.txt', sounds)
@@ -243,3 +245,36 @@ def create_prompt_images(prompts, folder):
 create_prompt_images(sweetshop, "data/prompts/sweet-shop-prompts")
 create_prompt_images(sounds, "data/prompts/sounds-of-creativity-prompts")
 create_prompt_images(aa, "data/prompts/aesthetic-accessory-prompts")
+
+
+# Aesthetic Accessories images (1 user per image, with a random aesthetic image)
+
+AESTHETIC_FILES = 40
+AESTHETIC_FOLDER = "data/prompts/aesthetic-accessory-images"
+AESTHETIC_TEXT_Y = 60
+AESTHETIC_IMAGE_TOP = 110
+AESTHETIC_IMAGE_SIZE = (580, 580)
+
+os.makedirs(AESTHETIC_FOLDER, exist_ok=True)
+
+# Separate random generator, so new sign-ups don't change the images of earlier users
+aesthetic_random = random.Random(42)
+
+for count, (user, acc) in enumerate(zip(usernames, user_accessories), start=1):
+    text = f"@{user} - {acc}"
+    font_size = FONT_SIZE
+    font = ImageFont.truetype(FONT_PATH, font_size)
+    while font.getlength(text) > TEXT_MAX_WIDTH:
+        font_size -= 1
+        font = ImageFont.truetype(FONT_PATH, font_size)
+
+    aesthetic = Image.open(f"data/prompt-generation/aesthetic_files/{aesthetic_random.randint(1, AESTHETIC_FILES)}.jpg").convert('RGB')
+    aesthetic = ImageOps.contain(aesthetic, AESTHETIC_IMAGE_SIZE, Image.LANCZOS)
+
+    new_image = Image.new(mode = 'RGB', size = IMAGE_SIZE, color = 'white')
+    image_drawer = ImageDraw.Draw(new_image)
+    image_drawer.text((IMAGE_SIZE[0] // 2, AESTHETIC_TEXT_Y), text, font = font, fill = 'black', anchor = "mm")
+    new_image.paste(aesthetic, ((IMAGE_SIZE[0] - aesthetic.width) // 2, AESTHETIC_IMAGE_TOP))
+
+    # Saved as jpg because full color pngs of these photos are about 6 times larger
+    new_image.save(f"{AESTHETIC_FOLDER}/{count}.jpg", quality = 90)
