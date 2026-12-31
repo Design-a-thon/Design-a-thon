@@ -1,6 +1,6 @@
-Last Updated: 2026-12-31 11:56:42
+Last Updated: 2026-12-31 12:31:35
 
-@Lemon24K: 35
+@Lemon24K: 40
 @AnimatingDragon: 10
 @Keiji-kamizuki: 47
 @-Kestrel_flight-: 10
@@ -19,7 +19,7 @@ Last Updated: 2026-12-31 11:56:42
 @yayayay12321: 10
 @Leafflight_cat: 69
 @cute_kitten_meow: 10
-@Artsy-Eevee_2013: 15
+@Artsy-Eevee_2013: 21
 @Brookdrop: 47
 @Scratch-Cat_K1O: 10
 @Coding_Kat: 43
@@ -87,7 +87,7 @@ Last Updated: 2026-12-31 11:56:42
 @varmint-infested: 10
 @ArtisticDragon5: 12
 @SuperPhoenix808: 10
-@pikachow9375: 29
+@pikachow9375: 24
 @cypruspencil_Name: 10
 @thealfredolover: 10
 @P3RSON4L: 10
@@ -106,7 +106,7 @@ Last Updated: 2026-12-31 11:56:42
 @CatEstaALT: 30
 @1542dhf: 10
 @LylaB933YT: 10
-@PandaPup_123: 43
+@PandaPup_123: 37
 @-RaspberryShine-: 10
 @ALLHAILDRAAG: 10
 @TabaxiLover2: 10
@@ -135,7 +135,7 @@ Last Updated: 2026-12-31 11:56:42
 @_yuna_verse_: 10
 @avalegoleague: 10
 @pr3tty_cat: 25
-@lemonylime9: 31
+@lemonylime9: 28
 @RaspberryKnows: 10
 @-Interstellar-_: 10
 @OhioCoder12345: 10
@@ -165,7 +165,7 @@ Last Updated: 2026-12-31 11:56:42
 @Revali_Rave_XD: 10
 @Mexy_: 10
 @J_e-LL-y: 12
-@Deer_Willow: 40
+@Deer_Willow: 45
 @MSW_Arts: 10
 @Ferndash: 10
 @_PlantEater: 10
@@ -186,7 +186,7 @@ Last Updated: 2026-12-31 11:56:42
 @Squid__Cat: 45
 @Kestrel765: 22
 @--Bird-Person--: 10
-@Re-re__wolf: 40
+@Re-re__wolf: 45
 @no_artistic-license_: 10
 @Mistymarsh27: 25
 @SIMONGHOSTIERILEY: 10
@@ -211,7 +211,7 @@ Last Updated: 2026-12-31 11:56:42
 @Nightwhisper13: 10
 @PerilsRath: 20
 @MadiPuppy: 10
-@TheCureFan200: 25
+@TheCureFan200: 33
 @queerpanic-exe: 10
 @p1cklez__: 10
 @-Sn0wfall: 10
@@ -240,7 +240,7 @@ Last Updated: 2026-12-31 11:56:42
 @--Cinnamon_Toast--: 45
 @robzombies_unborn: 10
 @Adaline200723: 10
-@ScrPFun: 25
+@ScrPFun: 30
 @Epicbloodhound82: 10
 @Oil_kat: 10
 @AZURE_THEPUPPETEER: 10
